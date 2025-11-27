@@ -11,6 +11,7 @@ export async function POST(req: Request) {
 
     return Response.json({ text });
   } catch (error) {
-    console.error(error);
+    console.error("Error generating text", error);
+    Response.json({ error: "Failed to generated text " }, { status: 500 });
   }
 }
